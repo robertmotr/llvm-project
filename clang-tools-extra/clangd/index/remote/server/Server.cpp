@@ -584,6 +584,12 @@ std::unique_ptr<Logger> makeLogger(llvm::StringRef LogPrefix,
 using clang::clangd::elog;
 
 int main(int argc, char *argv[]) {
+  // Force Service.pb.cc.o out of libclangdRemoteIndexServiceProto.a and into
+  // the binary, so the SymbolIndex service registers for gRPC reflection.
+  static const void *volatile KeepServiceDescriptors =
+      &descriptor_table_Service_2eproto;
+  (void)KeepServiceDescriptors;
+
   using namespace clang::clangd::remote;
   llvm::cl::ParseCommandLineOptions(argc, argv, Overview);
   llvm::sys::PrintStackTraceOnErrorSignal(argv[0]);
