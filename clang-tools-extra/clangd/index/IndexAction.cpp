@@ -218,7 +218,7 @@ std::unique_ptr<FrontendAction> createStaticIndexingAction(
   Opts.CollectIncludePath = true;
   if (Opts.Origin == SymbolOrigin::Unknown)
     Opts.Origin = SymbolOrigin::Static;
-  Opts.StoreAllDocumentation = false;
+  Opts.StoreAllDocumentation = true;
   Opts.RefFilter = RefKind::All;
   Opts.RefsInHeaders = true;
   auto PragmaIncludes = std::make_unique<include_cleaner::PragmaIncludes>();
